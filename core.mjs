@@ -32,7 +32,8 @@ export async function prepare(ref,signal){
  try{await stat(target);return target;}catch{}
  const pending=join(cache,randomUUID()+'.mp4');
  try{
-  await exec(await findFfmpeg(),['-nostdin','-v','error','-y','-i',ref.path,'-map','0:v:0','-an','-vf',"scale=640:640:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1",'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-map_metadata','-1','-metadata:s:v:0','rotate=0','-movflags','+faststart',pending],{signal,maxBuffer:1024*1024});
+  await exec(await findFfmpeg(),['-nostdin','-v','error','-y','-i',ref.path,'-map','0:v:0','-an','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-map_metadata','-1','-metadata:s:v:0','rotate=0','-movflags','+faststart',pending],{signal,maxBuffer:1024*1024});
+//  await exec(await findFfmpeg(),['-nostdin','-v','error','-y','-i',ref.path,'-map','0:v:0','-an','-vf',"scale=640:640:force_original_aspect_ratio=decrease:force_divisible_by=2,setsar=1",'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-map_metadata','-1','-metadata:s:v:0','rotate=0','-movflags','+faststart',pending],{signal,maxBuffer:1024*1024});
   await hydrate(ref,signal);
   await rename(pending,target);return target;
  }finally{await rm(pending,{force:true});}
